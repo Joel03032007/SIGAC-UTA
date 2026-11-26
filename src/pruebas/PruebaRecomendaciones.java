@@ -4,6 +4,7 @@ import servicios.ServicioRed;
 
 public class PruebaRecomendaciones {
     public static void main(String[] args) {
+        FormatoPrueba.titulo("PRUEBA DE RECOMENDACIONES");
         ServicioRed red = new ServicioRed();
         red.registrarAmistad("Ana", "Beto");
         red.registrarAmistad("Ana", "Carla");
@@ -11,6 +12,6 @@ public class PruebaRecomendaciones {
         red.registrarAmistad("Carla", "Diego");
         red.registrarAmistad("Carla", "Elena");
 
-        red.recomendaciones("Ana").forEach(System.out::println);
+        FormatoPrueba.lista("Recomendaciones para Ana", red.recomendaciones("Ana"));
     }
 }

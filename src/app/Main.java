@@ -30,13 +30,17 @@ public class Main {
     }
 
     private void mostrarMenu() {
-        System.out.println("\nSIGAC-UTA");
-        System.out.println("1. Gestionar estudiantes");
-        System.out.println("2. Atención e historial");
-        System.out.println("3. Gestionar unidades académicas");
-        System.out.println("4. Red de laboratorios");
-        System.out.println("5. Recomendaciones");
-        System.out.println("0. Salir");
+        linea();
+        System.out.println("                 SIGAC - UTA");
+        System.out.println("       Sistema de Gestión Académica");
+        linea();
+        System.out.println("  [1] Gestionar estudiantes");
+        System.out.println("  [2] Atención e historial");
+        System.out.println("  [3] Organización académica");
+        System.out.println("  [4] Red de laboratorios");
+        System.out.println("  [5] Recomendaciones");
+        System.out.println("  [0] Salir");
+        linea();
     }
 
     private void procesarOpcion(int opcion) {
@@ -52,7 +56,13 @@ public class Main {
     }
 
     private void menuEstudiantes() {
-        System.out.println("1. Registrar  2. Buscar secuencial  3. Buscar ABB  4. Actualizar  5. Eliminar  6. Listar");
+        encabezado("GESTIÓN DE ESTUDIANTES");
+        System.out.println("  [1] Registrar estudiante");
+        System.out.println("  [2] Buscar de forma secuencial");
+        System.out.println("  [3] Buscar en el ABB");
+        System.out.println("  [4] Actualizar estudiante");
+        System.out.println("  [5] Eliminar estudiante");
+        System.out.println("  [6] Listar estudiantes");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             int matricula = leerEntero("Matrícula: ");
@@ -72,7 +82,10 @@ public class Main {
     }
 
     private void menuAtencion() {
-        System.out.println("1. Nueva solicitud  2. Atender siguiente  3. Deshacer operación");
+        encabezado("ATENCIÓN E HISTORIAL");
+        System.out.println("  [1] Registrar solicitud");
+        System.out.println("  [2] Atender siguiente solicitud");
+        System.out.println("  [3] Recuperar última operación");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             atencion.registrarSolicitud(leerEntero("Matrícula: "), leerTexto("Detalle: "));
@@ -85,7 +98,13 @@ public class Main {
     }
 
     private void menuUnidades() {
-        System.out.println("1. Registrar ABB  2. Buscar ABB  3. Eliminar ABB  4. Recorridos ABB  5. Agregar jerarquía  6. Ver jerarquía");
+        encabezado("ORGANIZACIÓN ACADÉMICA");
+        System.out.println("  [1] Registrar unidad en ABB");
+        System.out.println("  [2] Buscar unidad en ABB");
+        System.out.println("  [3] Eliminar unidad de ABB");
+        System.out.println("  [4] Ver recorridos del ABB");
+        System.out.println("  [5] Agregar jerarquía académica");
+        System.out.println("  [6] Ver árbol general");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             System.out.println(unidades.registrar(leerTexto("Código: "), leerTexto("Nombre: ")) ? "Registrada." : "El código ya existe.");
@@ -108,7 +127,12 @@ public class Main {
     }
 
     private void menuLaboratorios() {
-        System.out.println("1. Conectar  2. Desconectar  3. BFS  4. DFS  5. No alcanzables");
+        encabezado("RED DE LABORATORIOS");
+        System.out.println("  [1] Conectar equipos");
+        System.out.println("  [2] Desconectar equipos");
+        System.out.println("  [3] Recorrido BFS");
+        System.out.println("  [4] Recorrido DFS");
+        System.out.println("  [5] Ver equipos no alcanzables");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             System.out.println(red.conectarLaboratorios(leerTexto("Origen: "), leerTexto("Destino: ")) ? "Conectados." : "La conexión ya existe.");
@@ -124,7 +148,9 @@ public class Main {
     }
 
     private void menuRecomendaciones() {
-        System.out.println("1. Registrar amistad  2. Recomendar");
+        encabezado("RECOMENDACIONES");
+        System.out.println("  [1] Registrar amistad");
+        System.out.println("  [2] Ver recomendaciones");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             System.out.println(red.registrarAmistad(leerTexto("Persona: "), leerTexto("Amistad: ")) ? "Amistad registrada." : "La amistad ya existe.");
@@ -150,14 +176,29 @@ public class Main {
     }
 
     private void mostrar(Object valor) {
-        System.out.println(valor == null ? "Sin resultados." : valor);
+        System.out.println();
+        System.out.println(valor == null ? "  Sin resultados." : "  " + valor);
     }
 
     private void mostrarLista(List<?> valores) {
+        System.out.println();
         if (valores.isEmpty()) {
-            System.out.println("Sin resultados.");
+            System.out.println("  Sin resultados.");
             return;
         }
-        valores.forEach(System.out::println);
+        for (int i = 0; i < valores.size(); i++) {
+            System.out.println("  " + (i + 1) + ". " + valores.get(i));
+        }
+    }
+
+    private void encabezado(String titulo) {
+        System.out.println();
+        linea();
+        System.out.println("  " + titulo);
+        linea();
+    }
+
+    private void linea() {
+        System.out.println("========================================");
     }
 }

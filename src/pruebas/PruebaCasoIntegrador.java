@@ -6,6 +6,7 @@ import servicios.ServicioRed;
 
 public class PruebaCasoIntegrador {
     public static void main(String[] args) {
+        FormatoPrueba.titulo("PRUEBA DEL CASO INTEGRADOR");
         ServicioEstudiantes estudiantes = new ServicioEstudiantes();
         ServicioAtencion atencion = new ServicioAtencion();
         ServicioRed red = new ServicioRed();
@@ -25,19 +26,19 @@ public class PruebaCasoIntegrador {
         red.conectarLaboratorios("PC2", "PC3");
         red.conectarLaboratorios("PC4", "PC5");
 
-        System.out.println("ABB en orden: " + estudiantes.listarEnOrdenArbol());
-        System.out.println("Eliminar 30: " + estudiantes.eliminar(30));
-        System.out.println("ABB actualizado: " + estudiantes.listarEnOrdenArbol());
+        FormatoPrueba.lista("ABB en orden", estudiantes.listarEnOrdenArbol());
+        FormatoPrueba.resultado("Eliminar matrícula 30", estudiantes.eliminar(30));
+        FormatoPrueba.lista("ABB actualizado", estudiantes.listarEnOrdenArbol());
 
         atencion.registrarSolicitud(50, "Solicitud A");
         atencion.registrarSolicitud(70, "Solicitud B");
-        System.out.println("FIFO: " + atencion.atenderSiguiente());
-        System.out.println("LIFO: " + atencion.recuperarUltimaOperacion());
+        FormatoPrueba.resultado("Atención FIFO", atencion.atenderSiguiente());
+        FormatoPrueba.resultado("Historial LIFO", atencion.recuperarUltimaOperacion());
 
-        System.out.println("BFS desde PC1: " + red.recorridoBfs("PC1"));
-        System.out.println("No alcanzables desde PC1: " + red.equiposNoAlcanzables("PC1"));
-        System.out.println("Recomendaciones para Ana: " + red.recomendaciones("Ana"));
-        System.out.println("Eliminar PC2-PC3: " + red.desconectarLaboratorios("PC2", "PC3"));
-        System.out.println("No alcanzables actualizados: " + red.equiposNoAlcanzables("PC1"));
+        FormatoPrueba.lista("BFS desde PC1", red.recorridoBfs("PC1"));
+        FormatoPrueba.lista("No alcanzables desde PC1", red.equiposNoAlcanzables("PC1").stream().sorted().toList());
+        FormatoPrueba.lista("Recomendaciones para Ana", red.recomendaciones("Ana"));
+        FormatoPrueba.resultado("Eliminar conexión PC2-PC3", red.desconectarLaboratorios("PC2", "PC3"));
+        FormatoPrueba.lista("No alcanzables actualizados", red.equiposNoAlcanzables("PC1").stream().sorted().toList());
     }
 }
