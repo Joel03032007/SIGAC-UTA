@@ -45,6 +45,20 @@ public class ArbolBinarioBusqueda<T extends Comparable<T>> {
         return null;
     }
 
+    public int comparacionesParaBuscar(T valor) {
+        int comparaciones = 0;
+        Nodo<T> actual = raiz;
+        while (actual != null) {
+            comparaciones++;
+            int comparacion = valor.compareTo(actual.valor);
+            if (comparacion == 0) {
+                return comparaciones;
+            }
+            actual = comparacion < 0 ? actual.izquierdo : actual.derecho;
+        }
+        return comparaciones;
+    }
+
     public List<T> enOrden() {
         List<T> resultado = new ArrayList<>();
         recorrerEnOrden(raiz, resultado);

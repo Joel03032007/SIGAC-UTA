@@ -1,5 +1,7 @@
 package app;
 
+import modelo.Estudiante;
+import modelo.OperacionEstudiante;
 import modelo.Recomendacion;
 import servicios.ServicioAtencion;
 import servicios.ServicioEstudiantes;
@@ -58,26 +60,58 @@ public class Main {
     private void menuEstudiantes() {
         encabezado("GESTIÓN DE ESTUDIANTES");
         System.out.println("  [1] Registrar estudiante");
-        System.out.println("  [2] Buscar de forma secuencial");
-        System.out.println("  [3] Buscar en el ABB");
-        System.out.println("  [4] Actualizar estudiante");
-        System.out.println("  [5] Eliminar estudiante");
-        System.out.println("  [6] Listar estudiantes");
+        System.out.println("  [2] Comparar búsqueda: vector y ABB");
+        System.out.println("  [3] Actualizar estudiante");
+        System.out.println("  [4] Eliminar estudiante");
+        System.out.println("  [5] Listar estudiantes");
+        System.out.println("  [6] Deshacer última alta o baja");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             int matricula = leerEntero("Matrícula: ");
-            System.out.println(estudiantes.registrar(matricula, leerTexto("Nombre: "), leerTexto("Carrera: ")) ? "Registrado." : "La matrícula ya existe.");
+            String nombre = leerTexto("Nombre: ");
+            String carrera = leerTexto("Carrera: ");
+            if (estudiantes.registrar(matricula, nombre, carrera)) {
+                agregarEstudianteAHierarquia(new Estudiante(matricula, nombre, carrera));
+                System.out.println("Registrado.");
+            } else {
+                System.out.println("La matrícula ya existe.");
+            }
         } else if (opcion == 2) {
-            mostrar(estudiantes.buscarPorMatricula(leerEntero("Matrícula: ")));
+            mostrar(estudiantes.compararBusqueda(leerEntero("Matrícula: ")));
         } else if (opcion == 3) {
-            mostrar(estudiantes.buscarEnArbol(leerEntero("Matrícula: ")));
+            int matricula = leerEntero("Matrícula: ");
+            Estudiante anterior = estudiantes.buscarPorMatricula(matricula);
+            String nombre = leerTexto("Nombre nuevo: ");
+            String carrera = leerTexto("Carrera nueva: ");
+            if (estudiantes.actualizar(matricula, nombre, carrera)) {
+                unidades.eliminarDependencia(anterior.toString());
+                agregarEstudianteAHierarquia(new Estudiante(matricula, nombre, carrera));
+                System.out.println("Actualizado.");
+            } else {
+                System.out.println("No encontrado.");
+            }
         } else if (opcion == 4) {
             int matricula = leerEntero("Matrícula: ");
-            System.out.println(estudiantes.actualizar(matricula, leerTexto("Nombre: "), leerTexto("Carrera: ")) ? "Actualizado." : "No encontrado.");
+            Estudiante estudiante = estudiantes.buscarPorMatricula(matricula);
+            if (estudiantes.eliminar(matricula)) {
+                unidades.eliminarDependencia(estudiante.toString());
+                System.out.println("Eliminado.");
+            } else {
+                System.out.println("No encontrado.");
+            }
         } else if (opcion == 5) {
-            System.out.println(estudiantes.eliminar(leerEntero("Matrícula: ")) ? "Eliminado." : "No encontrado.");
-        } else if (opcion == 6) {
             mostrarLista(estudiantes.listar());
+        } else if (opcion == 6) {
+            OperacionEstudiante operacion = estudiantes.deshacer();
+            if (operacion == null) {
+                System.out.println("No hay operaciones para deshacer.");
+            } else if (operacion.getTipo() == OperacionEstudiante.Tipo.REGISTRO) {
+                unidades.eliminarDependencia(operacion.getEstudiante().toString());
+                System.out.println("Se deshizo el registro: " + operacion.getEstudiante().getMatricula());
+            } else {
+                agregarEstudianteAHierarquia(operacion.getEstudiante());
+                System.out.println("Se recuperó el estudiante: " + operacion.getEstudiante().getMatricula());
+            }
         }
     }
 
@@ -128,21 +162,27 @@ public class Main {
 
     private void menuLaboratorios() {
         encabezado("RED DE LABORATORIOS");
-        System.out.println("  [1] Conectar equipos");
-        System.out.println("  [2] Desconectar equipos");
-        System.out.println("  [3] Recorrido BFS");
-        System.out.println("  [4] Recorrido DFS");
-        System.out.println("  [5] Ver equipos no alcanzables");
+        System.out.println("  [1] Agregar equipo");
+        System.out.println("  [2] Conectar equipos");
+        System.out.println("  [3] Desconectar equipos");
+        System.out.println("  [4] Recorrido BFS");
+        System.out.println("  [5] Recorrido DFS");
+        System.out.println("  [6] Ver equipos no alcanzables");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
-            System.out.println(red.conectarLaboratorios(leerTexto("Origen: "), leerTexto("Destino: ")) ? "Conectados." : "La conexión ya existe.");
+            System.out.println(red.agregarEquipo(leerTexto("Equipo: ")) ? "Equipo agregado." : "El equipo ya existe.");
         } else if (opcion == 2) {
-            System.out.println(red.desconectarLaboratorios(leerTexto("Origen: "), leerTexto("Destino: ")) ? "Desconectados." : "Conexión no encontrada.");
+            String origen = leerTexto("Origen: ");
+            String destino = leerTexto("Destino: ");
+            int peso = leerEntero("Peso de la conexión: ");
+            System.out.println(red.conectarLaboratorios(origen, destino, peso) ? "Conexión agregada." : "No se pudo agregar la conexión.");
         } else if (opcion == 3) {
-            mostrarLista(red.recorridoBfs(leerTexto("Inicio: ")));
+            System.out.println(red.desconectarLaboratorios(leerTexto("Origen: "), leerTexto("Destino: ")) ? "Conexión eliminada." : "Conexión no encontrada.");
         } else if (opcion == 4) {
-            mostrarLista(red.recorridoDfs(leerTexto("Inicio: ")));
+            mostrarLista(red.recorridoBfs(leerTexto("Inicio: ")));
         } else if (opcion == 5) {
+            mostrarLista(red.recorridoDfs(leerTexto("Inicio: ")));
+        } else if (opcion == 6) {
             mostrarLista(red.equiposNoAlcanzables(leerTexto("Inicio: ")).stream().sorted().toList());
         }
     }
@@ -200,5 +240,10 @@ public class Main {
 
     private void linea() {
         System.out.println("========================================");
+    }
+
+    private void agregarEstudianteAHierarquia(Estudiante estudiante) {
+        unidades.agregarDependencia("UTA", estudiante.getCarrera());
+        unidades.agregarDependencia(estudiante.getCarrera(), estudiante.toString());
     }
 }

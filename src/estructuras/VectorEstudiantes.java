@@ -23,6 +23,17 @@ public class VectorEstudiantes {
         return null;
     }
 
+    public int comparacionesParaBuscar(int matricula) {
+        int comparaciones = 0;
+        for (int i = 0; i < tamano; i++) {
+            comparaciones++;
+            if (datos[i].getMatricula() == matricula) {
+                return comparaciones;
+            }
+        }
+        return comparaciones;
+    }
+
     public boolean actualizar(Estudiante estudiante) {
         for (int i = 0; i < tamano; i++) {
             if (datos[i].getMatricula() == estudiante.getMatricula()) {

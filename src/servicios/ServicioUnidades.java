@@ -38,6 +38,10 @@ public class ServicioUnidades {
         return organizacion.agregarHijo(padre, hijo);
     }
 
+    public boolean eliminarDependencia(String valor) {
+        return organizacion.eliminar(valor);
+    }
+
     public List<String> mostrarOrganizacion() {
         return organizacion.recorrer();
     }

@@ -6,9 +6,12 @@ public class PruebaRed {
     public static void main(String[] args) {
         FormatoPrueba.titulo("PRUEBA DE RED DE LABORATORIOS");
         ServicioRed red = new ServicioRed();
-        red.conectarLaboratorios("PC1", "PC2");
-        red.conectarLaboratorios("PC2", "PC3");
-        red.conectarLaboratorios("PC4", "PC5");
+        for (int i = 1; i <= 6; i++) {
+            red.agregarEquipo("PC" + i);
+        }
+        red.conectarLaboratorios("PC1", "PC2", 5);
+        red.conectarLaboratorios("PC2", "PC3", 2);
+        red.conectarLaboratorios("PC4", "PC5", 4);
 
         FormatoPrueba.lista("Recorrido BFS", red.recorridoBfs("PC1"));
         FormatoPrueba.lista("Recorrido DFS", red.recorridoDfs("PC1"));

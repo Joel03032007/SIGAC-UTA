@@ -25,6 +25,24 @@ public class ArbolGeneral<T> {
         return resultado;
     }
 
+    public boolean eliminar(T valor) {
+        return eliminar(raiz, valor);
+    }
+
+    private boolean eliminar(Nodo<T> padre, T valor) {
+        for (int i = 0; i < padre.hijos.size(); i++) {
+            Nodo<T> hijo = padre.hijos.get(i);
+            if (hijo.valor.equals(valor)) {
+                padre.hijos.remove(i);
+                return true;
+            }
+            if (eliminar(hijo, valor)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private Nodo<T> buscar(Nodo<T> actual, T valor) {
         if (actual.valor.equals(valor)) {
             return actual;

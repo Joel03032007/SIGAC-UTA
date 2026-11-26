@@ -9,11 +9,15 @@ import java.util.Map;
 import java.util.Set;
 
 public class ServicioRed {
-    private final Grafo laboratorios = new Grafo();
+    private final Grafo laboratorios = new Grafo(true);
     private final Grafo amistades = new Grafo();
 
-    public boolean conectarLaboratorios(String origen, String destino) {
-        return laboratorios.conectar(origen, destino);
+    public boolean agregarEquipo(String equipo) {
+        return laboratorios.agregarVertice(equipo);
+    }
+
+    public boolean conectarLaboratorios(String origen, String destino, int peso) {
+        return laboratorios.conectar(origen, destino, peso);
     }
 
     public boolean desconectarLaboratorios(String origen, String destino) {

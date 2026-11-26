@@ -22,13 +22,19 @@ public class PruebaCasoIntegrador {
         red.registrarAmistad("Carla", "Diego");
         red.registrarAmistad("Carla", "Elena");
 
-        red.conectarLaboratorios("PC1", "PC2");
-        red.conectarLaboratorios("PC2", "PC3");
-        red.conectarLaboratorios("PC4", "PC5");
+        for (int i = 1; i <= 6; i++) {
+            red.agregarEquipo("PC" + i);
+        }
+        red.conectarLaboratorios("PC1", "PC2", 5);
+        red.conectarLaboratorios("PC2", "PC3", 2);
+        red.conectarLaboratorios("PC4", "PC5", 4);
 
         FormatoPrueba.lista("ABB en orden", estudiantes.listarEnOrdenArbol());
         FormatoPrueba.resultado("Eliminar matrícula 30", estudiantes.eliminar(30));
         FormatoPrueba.lista("ABB actualizado", estudiantes.listarEnOrdenArbol());
+
+        estudiantes.registrar(90, "Estudiante 90", "Software");
+        FormatoPrueba.resultado("Deshacer última alta", estudiantes.deshacer());
 
         atencion.registrarSolicitud(50, "Solicitud A");
         atencion.registrarSolicitud(70, "Solicitud B");
