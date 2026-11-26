@@ -34,15 +34,47 @@ java -cp out pruebas.PruebaCasoIntegrador
 SIGAC-UTA/
 ├── docs/
 │   ├── evidencias/
+│   │   ├── prueba-atencion.png
+│   │   ├── prueba-casoIntegrado.png
+│   │   ├── prueba-estudiantes.png
+│   │   ├── prueba-recomendaciones.png
+│   │   ├── prueba-red.png
+│   │   ├── prueba-unidades.png
+│   │   ├── README.md
+│   │   └── resultados-verificados.md
 │   ├── complejidad.md
 │   ├── contribuciones.md
 │   └── matriz-pruebas.md
 ├── src/
-│   ├── app/          Menú y punto de entrada
-│   ├── estructuras/  Estructuras de datos
-│   ├── modelo/       Clases del dominio
-│   ├── pruebas/      Pruebas por consola
-│   └── servicios/    Lógica de cada módulo
+│   ├── app/
+│   │   └── Main.java
+│   ├── estructuras/
+│   │   ├── ArbolBinarioBusqueda.java
+│   │   ├── ArbolGeneral.java
+│   │   ├── Cola.java
+│   │   ├── Grafo.java
+│   │   ├── ListaEnlazada.java
+│   │   ├── Pila.java
+│   │   └── VectorEstudiantes.java
+│   ├── modelo/
+│   │   ├── Estudiante.java
+│   │   ├── OperacionEstudiante.java
+│   │   ├── Recomendacion.java
+│   │   ├── SolicitudAtencion.java
+│   │   └── UnidadAcademica.java
+│   ├── pruebas/
+│   │   ├── FormatoPrueba.java
+│   │   ├── PruebaAtencion.java
+│   │   ├── PruebaCasoIntegrador.java
+│   │   ├── PruebaEstudiantes.java
+│   │   ├── PruebaRecomendaciones.java
+│   │   ├── PruebaRed.java
+│   │   └── PruebaUnidades.java
+│   └── servicios/
+│       ├── ServicioAtencion.java
+│       ├── ServicioEstudiantes.java
+│       ├── ServicioRed.java
+│       └── ServicioUnidades.java
 ├── .gitignore
 └── README.md
 ```
