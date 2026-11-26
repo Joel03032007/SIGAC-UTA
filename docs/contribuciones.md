@@ -2,4 +2,4 @@
 
 | Integrante | Aporte |
 |---|---|
-| Pendiente | Completar antes de la entrega |
+| Joel03032007 | Implementación de estructuras, módulos, menú, pruebas y documentación técnica. |

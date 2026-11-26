@@ -54,6 +54,31 @@ public class Grafo {
         return recorrido;
     }
 
+    public List<String> dfs(String inicio) {
+        List<String> recorrido = new ArrayList<>();
+        if (!adyacencias.containsKey(inicio)) {
+            return recorrido;
+        }
+        dfs(inicio, new HashSet<>(), recorrido);
+        return recorrido;
+    }
+
+    public Set<String> noAlcanzablesDesde(String inicio) {
+        Set<String> noAlcanzables = new HashSet<>(adyacencias.keySet());
+        noAlcanzables.removeAll(bfs(inicio));
+        return noAlcanzables;
+    }
+
+    private void dfs(String actual, Set<String> visitados, List<String> recorrido) {
+        visitados.add(actual);
+        recorrido.add(actual);
+        for (String vecino : adyacencias.get(actual)) {
+            if (!visitados.contains(vecino)) {
+                dfs(vecino, visitados, recorrido);
+            }
+        }
+    }
+
     public Set<String> vecinosDe(String vertice) {
         return new HashSet<>(adyacencias.getOrDefault(vertice, Set.of()));
     }

@@ -1,9 +1,11 @@
 package servicios;
 
 import estructuras.Grafo;
+import modelo.Recomendacion;
 
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ServicioRed {
@@ -22,18 +24,33 @@ public class ServicioRed {
         return laboratorios.bfs(inicio);
     }
 
+    public List<String> recorridoDfs(String inicio) {
+        return laboratorios.dfs(inicio);
+    }
+
+    public Set<String> equiposNoAlcanzables(String inicio) {
+        return laboratorios.noAlcanzablesDesde(inicio);
+    }
+
     public boolean registrarAmistad(String persona, String amiga) {
         return amistades.conectar(persona, amiga);
     }
 
-    public Set<String> recomendaciones(String persona) {
-        Set<String> recomendaciones = new HashSet<>();
+    public List<Recomendacion> recomendaciones(String persona) {
+        Map<String, Integer> coincidencias = new HashMap<>();
         Set<String> amigosDirectos = amistades.vecinosDe(persona);
         for (String amigo : amigosDirectos) {
-            recomendaciones.addAll(amistades.vecinosDe(amigo));
+            for (String candidato : amistades.vecinosDe(amigo)) {
+                if (!candidato.equals(persona) && !amigosDirectos.contains(candidato)) {
+                    coincidencias.put(candidato, coincidencias.getOrDefault(candidato, 0) + 1);
+                }
+            }
         }
-        recomendaciones.remove(persona);
-        recomendaciones.removeAll(amigosDirectos);
+        List<Recomendacion> recomendaciones = new java.util.ArrayList<>();
+        for (Map.Entry<String, Integer> entrada : coincidencias.entrySet()) {
+            recomendaciones.add(new Recomendacion(entrada.getKey(), entrada.getValue()));
+        }
+        java.util.Collections.sort(recomendaciones);
         return recomendaciones;
     }
 }

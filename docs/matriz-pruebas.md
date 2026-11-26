@@ -1,10 +1,28 @@
 # Matriz de pruebas
 
-| Identificador | Módulo | Caso | Resultado esperado |
+| Identificador | Clase | Caso | Resultado esperado |
 |---|---|---|---|
-| P-01 | Estudiantes | Registrar y buscar matrícula | Se muestra el estudiante registrado |
-| P-02 | Atención | Procesar solicitud | Se atiende en orden FIFO |
-| P-03 | Historial | Deshacer última operación | Se recupera la última acción |
-| P-04 | Unidades | Insertar y recorrer | Se listan unidades en orden |
-| P-05 | Laboratorios | BFS desde PC1 | Se informa el alcance desde PC1 |
-| P-06 | Recomendaciones | Consultar amigos en común | Se muestran coincidencias válidas |
+| P-01 | PruebaEstudiantes | Buscar 30 por vector y ABB | Se encuentra a Beto con ambos métodos |
+| P-02 | PruebaEstudiantes | Registrar matrícula repetida | Se rechaza la matrícula 30 |
+| P-03 | PruebaAtencion | Atender dos solicitudes | Se atiende primero la matrícula 50 |
+| P-04 | PruebaAtencion | Recuperar última operación | Se obtiene la última acción registrada |
+| P-05 | PruebaUnidades | Recorridos del ABB | Se imprimen preorden, inorden y postorden |
+| P-06 | PruebaUnidades | Organización académica | Se muestra UTA, FISEI y sus carreras |
+| P-07 | PruebaRed | BFS y DFS desde PC1 | Se recorren PC1, PC2 y PC3 |
+| P-08 | PruebaRed | Detectar equipos no alcanzables | Se reportan PC4 y PC5 |
+| P-09 | PruebaRecomendaciones | Recomendar a Ana | Diego aparece antes que Elena por amigos en común |
+| P-10 | PruebaCasoIntegrador | Ejecutar el caso obligatorio | Se cubren ABB, FIFO/LIFO, BFS, no alcanzables, recomendaciones y eliminación de arista |
+
+## Ejecución
+
+```powershell
+javac -d out (Get-ChildItem -Recurse -Filter *.java | ForEach-Object { $_.FullName })
+java -cp out pruebas.PruebaEstudiantes
+java -cp out pruebas.PruebaAtencion
+java -cp out pruebas.PruebaUnidades
+java -cp out pruebas.PruebaRed
+java -cp out pruebas.PruebaRecomendaciones
+java -cp out pruebas.PruebaCasoIntegrador
+```
+
+Los resultados comprobados están en `docs/evidencias/resultados-verificados.md`.

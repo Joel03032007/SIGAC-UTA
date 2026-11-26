@@ -30,12 +30,12 @@ docs/           Matriz de pruebas y contribuciones
 ## Módulos
 
 1. Gestión de estudiantes: lista enlazada, CRUD y búsqueda por matrícula.
-2. Atención e historial: cola FIFO para solicitudes y pila LIFO para operaciones.
-3. Organización académica: árbol binario de búsqueda de unidades.
-4. Red de laboratorios: grafo dinámico y recorrido BFS.
-5. Recomendaciones: contactos en común mediante el grafo.
-6. Integración: menú único que conecta todos los módulos.
+2. Atención e historial: cola FIFO para solicitudes y pila LIFO para operaciones reversibles.
+3. Organización académica: árbol general y ABB con recorridos preorden, inorden y postorden.
+4. Red de laboratorios: grafo dinámico, BFS, DFS y equipos no alcanzables.
+5. Recomendaciones: contactos de segundo grado ordenados por amigos en común.
+6. Integración: menú único, validaciones y pruebas separadas por módulo.
 
 ## Evidencia de pruebas
 
-La matriz de pruebas está disponible en `docs/matriz-pruebas.md`.
+La matriz de pruebas está disponible en `docs/matriz-pruebas.md`, la complejidad temporal en `docs/complejidad.md` y las evidencias se guardan en `docs/evidencias/`.

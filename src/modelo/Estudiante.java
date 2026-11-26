@@ -1,6 +1,6 @@
 package modelo;
 
-public class Estudiante {
+public class Estudiante implements Comparable<Estudiante> {
     private final int matricula;
     private final String nombre;
     private final String carrera;
@@ -21,6 +21,11 @@ public class Estudiante {
 
     public String getCarrera() {
         return carrera;
+    }
+
+    @Override
+    public int compareTo(Estudiante otro) {
+        return Integer.compare(matricula, otro.matricula);
     }
 
     @Override

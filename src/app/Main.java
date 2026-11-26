@@ -1,8 +1,6 @@
 package app;
 
-import modelo.Estudiante;
-import modelo.SolicitudAtencion;
-import modelo.UnidadAcademica;
+import modelo.Recomendacion;
 import servicios.ServicioAtencion;
 import servicios.ServicioEstudiantes;
 import servicios.ServicioRed;
@@ -10,7 +8,6 @@ import servicios.ServicioUnidades;
 
 import java.util.List;
 import java.util.Scanner;
-import java.util.Set;
 
 public class Main {
     private final Scanner entrada = new Scanner(System.in);
@@ -55,7 +52,7 @@ public class Main {
     }
 
     private void menuEstudiantes() {
-        System.out.println("1. Registrar  2. Buscar  3. Eliminar  4. Listar");
+        System.out.println("1. Registrar  2. Buscar secuencial  3. Buscar ABB  4. Actualizar  5. Eliminar  6. Listar");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             int matricula = leerEntero("Matrícula: ");
@@ -63,8 +60,13 @@ public class Main {
         } else if (opcion == 2) {
             mostrar(estudiantes.buscarPorMatricula(leerEntero("Matrícula: ")));
         } else if (opcion == 3) {
-            System.out.println(estudiantes.eliminar(leerEntero("Matrícula: ")) ? "Eliminado." : "No encontrado.");
+            mostrar(estudiantes.buscarEnArbol(leerEntero("Matrícula: ")));
         } else if (opcion == 4) {
+            int matricula = leerEntero("Matrícula: ");
+            System.out.println(estudiantes.actualizar(matricula, leerTexto("Nombre: "), leerTexto("Carrera: ")) ? "Actualizado." : "No encontrado.");
+        } else if (opcion == 5) {
+            System.out.println(estudiantes.eliminar(leerEntero("Matrícula: ")) ? "Eliminado." : "No encontrado.");
+        } else if (opcion == 6) {
             mostrarLista(estudiantes.listar());
         }
     }
@@ -83,19 +85,30 @@ public class Main {
     }
 
     private void menuUnidades() {
-        System.out.println("1. Registrar  2. Buscar  3. Listar en orden");
+        System.out.println("1. Registrar ABB  2. Buscar ABB  3. Eliminar ABB  4. Recorridos ABB  5. Agregar jerarquía  6. Ver jerarquía");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             System.out.println(unidades.registrar(leerTexto("Código: "), leerTexto("Nombre: ")) ? "Registrada." : "El código ya existe.");
         } else if (opcion == 2) {
             mostrar(unidades.buscar(leerTexto("Código: ")));
         } else if (opcion == 3) {
+            System.out.println(unidades.eliminar(leerTexto("Código: ")) ? "Eliminada." : "No encontrada.");
+        } else if (opcion == 4) {
+            System.out.println("Preorden:");
+            mostrarLista(unidades.listarPreOrden());
+            System.out.println("Inorden:");
             mostrarLista(unidades.listarEnOrden());
+            System.out.println("Postorden:");
+            mostrarLista(unidades.listarPostOrden());
+        } else if (opcion == 5) {
+            System.out.println(unidades.agregarDependencia(leerTexto("Padre: "), leerTexto("Hijo: ")) ? "Agregada." : "No se pudo agregar.");
+        } else if (opcion == 6) {
+            mostrarLista(unidades.mostrarOrganizacion());
         }
     }
 
     private void menuLaboratorios() {
-        System.out.println("1. Conectar  2. Desconectar  3. BFS");
+        System.out.println("1. Conectar  2. Desconectar  3. BFS  4. DFS  5. No alcanzables");
         int opcion = leerEntero("Opción: ");
         if (opcion == 1) {
             System.out.println(red.conectarLaboratorios(leerTexto("Origen: "), leerTexto("Destino: ")) ? "Conectados." : "La conexión ya existe.");
@@ -103,6 +116,10 @@ public class Main {
             System.out.println(red.desconectarLaboratorios(leerTexto("Origen: "), leerTexto("Destino: ")) ? "Desconectados." : "Conexión no encontrada.");
         } else if (opcion == 3) {
             mostrarLista(red.recorridoBfs(leerTexto("Inicio: ")));
+        } else if (opcion == 4) {
+            mostrarLista(red.recorridoDfs(leerTexto("Inicio: ")));
+        } else if (opcion == 5) {
+            mostrarLista(red.equiposNoAlcanzables(leerTexto("Inicio: ")).stream().sorted().toList());
         }
     }
 
@@ -112,8 +129,8 @@ public class Main {
         if (opcion == 1) {
             System.out.println(red.registrarAmistad(leerTexto("Persona: "), leerTexto("Amistad: ")) ? "Amistad registrada." : "La amistad ya existe.");
         } else if (opcion == 2) {
-            Set<String> resultado = red.recomendaciones(leerTexto("Persona: "));
-            mostrarLista(resultado.stream().sorted().toList());
+            List<Recomendacion> resultado = red.recomendaciones(leerTexto("Persona: "));
+            mostrarLista(resultado);
         }
     }
 
