@@ -1,41 +1,129 @@
 # SIGAC-UTA
 
-Sistema Inteligente de Gestión Académica y Conectividad para UTA, desarrollado en Java y ejecutado por consola.
+Sistema Inteligente de Gestión Académica y Conectividad para la Universidad Técnica de Ambato. Es un prototipo en Java por consola que aplica vectores, listas enlazadas, pilas, colas, árboles y grafos implementados dentro del proyecto.
 
 ## Requisitos
 
 - Java 17 o superior
+- PowerShell o una terminal compatible
+- Git para revisar el historial del proyecto
 
 ## Compilación y ejecución
 
 Desde la raíz del proyecto:
 
 ```powershell
-javac -d out (Get-ChildItem -Recurse -Filter *.java | ForEach-Object { $_.FullName })
+javac -encoding UTF-8 -d out (Get-ChildItem -Recurse -Filter *.java | ForEach-Object { $_.FullName })
 java -cp out app.Main
 ```
 
-## Estructura
+Para ejecutar las pruebas:
 
-```text
-src/
-  app/          Punto de entrada y menú de consola
-  modelo/       Entidades del dominio
-  estructuras/  Implementaciones de estructuras de datos
-  servicios/    Operaciones de cada módulo
-  pruebas/      Pruebas manuales por consola
-docs/           Matriz de pruebas y contribuciones
+```powershell
+java -cp out pruebas.PruebaEstudiantes
+java -cp out pruebas.PruebaAtencion
+java -cp out pruebas.PruebaUnidades
+java -cp out pruebas.PruebaRed
+java -cp out pruebas.PruebaRecomendaciones
+java -cp out pruebas.PruebaCasoIntegrador
 ```
 
-## Módulos
+## Estructura del proyecto
 
-1. Gestión de estudiantes: vector, lista enlazada, ABB, CRUD, control de duplicados y comparación visible de búsquedas.
-2. Atención e historial: cola FIFO para solicitudes y pila LIFO para deshacer la última alta o baja de estudiante.
-3. Organización académica: árbol general conectado con los estudiantes y ABB con recorridos preorden, inorden y postorden.
-4. Red de laboratorios: grafo dinámico dirigido y ponderado, BFS, DFS, eliminación de conexiones y equipos no alcanzables.
-5. Recomendaciones: contactos de segundo grado ordenados por amigos en común.
-6. Integración: menú único, validaciones y pruebas separadas por módulo.
+```text
+SIGAC-UTA/
+├── docs/
+│   ├── evidencias/
+│   ├── complejidad.md
+│   ├── contribuciones.md
+│   └── matriz-pruebas.md
+├── src/
+│   ├── app/          Menú y punto de entrada
+│   ├── estructuras/  Estructuras de datos
+│   ├── modelo/       Clases del dominio
+│   ├── pruebas/      Pruebas por consola
+│   └── servicios/    Lógica de cada módulo
+├── .gitignore
+└── README.md
+```
 
-## Evidencia de pruebas
+## Módulos implementados
 
-La matriz de pruebas está disponible en `docs/matriz-pruebas.md`, la complejidad temporal en `docs/complejidad.md` y las evidencias se guardan en `docs/evidencias/`.
+### M1. Gestión de estudiantes
+
+- Registro, actualización, eliminación y listado de estudiantes.
+- Control de matrículas repetidas.
+- Vector y lista enlazada para almacenar estudiantes.
+- ABB como índice por matrícula.
+- Comparación visible entre búsqueda secuencial y búsqueda en ABB.
+- Pila para deshacer la última alta o baja de estudiante.
+
+### M2. Atención e historial
+
+- Cola FIFO para registrar solicitudes de atención.
+- Atención de solicitudes según el orden de llegada.
+- Pila LIFO para recuperar la última acción registrada en el historial.
+
+### M3. Organización académica
+
+- Árbol general con raíz `UTA` para formar dependencias académicas.
+- Al registrar un estudiante desde el menú, se agrega bajo su carrera.
+- ABB de unidades académicas con inserción, búsqueda, eliminación y recorridos preorden, inorden y postorden.
+
+### M4. Red de laboratorios
+
+- Grafo dirigido con conexiones ponderadas.
+- Registro de equipos y conexiones entre ellos.
+- Recorridos BFS y DFS.
+- Eliminación de conexiones y detección de equipos no alcanzables.
+
+### M5. Recomendaciones
+
+- Grafo no dirigido para representar amistades.
+- Recomendaciones de segundo grado.
+- Se excluye a la persona consultada y a sus amistades directas.
+- Resultados ordenados por cantidad de amigos en común.
+
+### M6. Integración y pruebas
+
+- Menú único en consola en `src/app/Main.java`.
+- Validación de opciones numéricas en el menú.
+- Pruebas separadas por módulo y caso integrador.
+
+## Caso integrador
+
+La prueba `PruebaCasoIntegrador` utiliza las matrículas 50, 30, 70, 20, 40, 60 y 80 para comprobar el recorrido inorden y la eliminación en el ABB.
+
+También verifica solicitudes FIFO, una operación LIFO, el recorrido BFS desde PC1, los equipos no alcanzables, las recomendaciones para Ana y la eliminación de una conexión de laboratorio.
+
+Ejecutar:
+
+```powershell
+java -cp out pruebas.PruebaCasoIntegrador
+```
+
+## Decisiones de diseño
+
+- La red de laboratorios es dirigida y cada conexión tiene un peso positivo.
+- La red social es no dirigida porque una amistad es mutua.
+- Los vecinos se recorren en el orden en que se registran las conexiones.
+- La eliminación del ABB usa el sucesor inorden cuando el nodo tiene dos hijos.
+
+## Documentación y evidencias
+
+| Archivo o carpeta | Contenido |
+|---|---|
+| `docs/matriz-pruebas.md` | Casos de prueba y resultados esperados |
+| `docs/complejidad.md` | Complejidad de operaciones principales |
+| `docs/contribuciones.md` | Información de contribuciones |
+| `docs/evidencias/` | Capturas de las ejecuciones |
+
+## Trabajo colaborativo
+
+Los cambios del proyecto se registran mediante commits en Git. El historial puede revisarse con:
+
+```powershell
+git log --oneline
+```
+
+Universidad Técnica de Ambato · Estructura de Datos
