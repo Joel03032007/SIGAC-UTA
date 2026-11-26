@@ -118,6 +118,32 @@ java -cp out pruebas.PruebaCasoIntegrador
 | `docs/contribuciones.md` | Información de contribuciones |
 | `docs/evidencias/` | Capturas de las ejecuciones |
 
+### Capturas de pruebas
+
+#### Gestión de estudiantes
+
+<img src="docs/evidencias/prueba-estudiantes.png" alt="Prueba de estudiantes" width="700">
+
+#### Atención e historial
+
+<img src="docs/evidencias/prueba-atencion.png" alt="Prueba de atención" width="700">
+
+#### Organización académica
+
+<img src="docs/evidencias/prueba-unidades.png" alt="Prueba de unidades académicas" width="700">
+
+#### Red de laboratorios
+
+<img src="docs/evidencias/prueba-red.png" alt="Prueba de red de laboratorios" width="700">
+
+#### Recomendaciones
+
+<img src="docs/evidencias/prueba-recomendaciones.png" alt="Prueba de recomendaciones" width="700">
+
+#### Caso integrador
+
+<img src="docs/evidencias/prueba-casoIntegrado.png" alt="Prueba del caso integrador" width="700">
+
 ## Trabajo colaborativo
 
 Los cambios del proyecto se registran mediante commits en Git. El historial puede revisarse con:

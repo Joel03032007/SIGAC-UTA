@@ -9,3 +9,4 @@ Archivos sugeridos:
 - `prueba-unidades.png`
 - `prueba-red.png`
 - `prueba-recomendaciones.png`
+- `prueba-casoIntegrado.png`
